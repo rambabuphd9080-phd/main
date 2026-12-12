@@ -1,0 +1,28 @@
+# Datasets (raw/external) and caches
+fog_raw/
+fogstar_external/
+*.pkl
+*.npy
+*.csv
+*.tsv
+*.xls
+*.xlsx
+
+# Trained model checkpoints / weights
+*.pt
+*.pth
+*.ckpt
+*.h5
+
+# Logs and run artifacts (kept outside the code repo)
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
