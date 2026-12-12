@@ -84,24 +84,25 @@ and episode-level reconstruction.
 **This repository does not include the raw dataset** (excluded via `.gitignore`) — dataset
 access and terms are governed by the original Mendeley record's own license.
 
-## 4. Implementation
+## 4. Implementation — Repository Layout
 
-| Component | File |
+The codebase is organized into one folder per project section, each with its own `README.md`:
+
+| Folder | Contents |
 |---|---|
-| Core VKLNet architecture (all physics layers + attention) | `vector_kuramoto.py` |
-| Data download / preprocessing (EEG, gait, clinical) | `download_*.py`, `*_preprocess.py` |
-| Headline training run (binary FOG detection) | `final_checkpoint_run_v2_attn.py` |
-| Baseline models (CrossAttn, CNN-LSTM, naive concat, classical ML) | `kuranet_fog_run.py` |
-| Multi-class (3-class / 5-class) FOG staging | `multiclass_run.py` |
-| Ablations (random coupling, modality/physics on-off, nonlinear features) | `random_coupling_ablation.py`, `modality_and_physics_ablation.py`, `nonlinear_features_run.py` |
-| Leakage-free nested threshold selection | `true_nested_threshold.py`, `fair_nested_threshold_all_models.py` |
-| LOSO / seed-stability / session-level bootstrap significance testing | `loso_vklnet_run.py`, `final4_item3_seed_stability.py`, `subject_level_bootstrap.py`, `stats_tests.py` |
-| Episode-level evaluation + temporal post-processing | `episode_level_eval_v2.py`, `event_postprocessing_eval.py` |
-| Modality robustness (zeroed/noised EEG or gait) | `robustness_eval.py` |
-| Calibration analysis | `final4_item2_calibration.py` |
-| Physiological PLV validation (raw-signal) | `plv_validation.py`, `plv_validation_v2_persession.py` |
-| External-cohort validation (FoG-STAR) | `fogstar_eval.py`, `fogstar_balanced_recal.py` |
-| Component sanity tests | `test_kuramoto_sanity.py`, `test_coupling_head_sanity.py`, `test_vkl_sanity.py` |
+| [`architecture/`](architecture/README.md) | Core VKLNet model (`vector_kuramoto.py`) |
+| [`data_preprocessing/`](data_preprocessing/README.md) | Dataset download + EEG/gait/clinical signal preprocessing |
+| [`training_baselines/`](training_baselines/README.md) | Headline VKLNet training run + all baseline models + the documented architecture-generation history |
+| [`multiclass_staging/`](multiclass_staging/README.md) | Real 3-class / 5-class FOG staging |
+| [`ablations/`](ablations/README.md) | Random-coupling, modality/physics on-off, and imbalance-handling ablations |
+| [`significance_testing/`](significance_testing/README.md) | Leakage-free nested thresholding, LOSO, seed-stability, DeLong/bootstrap significance tests |
+| [`episode_level_and_postprocessing/`](episode_level_and_postprocessing/README.md) | Episode-level evaluation + hysteresis/temporal post-processing |
+| [`robustness_and_calibration/`](robustness_and_calibration/README.md) | Modality-degradation robustness + calibration analysis |
+| [`external_validation/`](external_validation/README.md) | Zero-shot evaluation + recalibration attempt on the independent FoG-STAR cohort |
+| [`physiology_validation/`](physiology_validation/README.md) | Order-parameter class-separation test + raw-signal PLV physiological validation |
+| [`metrics_and_efficiency/`](metrics_and_efficiency/README.md) | Metric utilities + parameter-count/inference-time efficiency comparison |
+| [`sanity_tests/`](sanity_tests/README.md) | Synthetic-data correctness checks for the physics layers |
+| [`legacy_exploration_other_modalities/`](legacy_exploration_other_modalities/README.md) | Earlier, unrelated PD/AD/HC differential-diagnosis exploration kept for a complete project history |
 
 Trained model checkpoints, cached feature datasets, and raw data are intentionally excluded
 from this repository (see `.gitignore`) — they are large binary artifacts, not source code,
